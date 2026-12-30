@@ -37,16 +37,9 @@ az policy state summarize --policy-assignment storage-https-only
 
 ![Workflow from policy definition, through assignment and evaluation, to Azure resources](docs/architecture.svg)
 
-```mermaid
-flowchart LR
-    R[Create or update request] --> A[Azure Resource Manager]
-    A --> P{Policy effect}
-    P -- Audit --> C[Created and marked non-compliant]
-    P -- Deny --> X[Request refused]
-    P -- Compliant --> O[Created]
-    E[Existing resources] --> S[Compliance scan]
-    S --> C2[Reported, never deleted]
-```
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fazure-policy-guardrails%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fazure-policy-guardrails%2Fmain%2Fdocs%2Fworkflow.drawio)
+
+![What each policy effect does, as a flowchart](docs/workflow.svg)
 
 ## Policies
 
@@ -119,7 +112,7 @@ These policies do not change resources, so their assignments need no managed ide
 ```text
 azure-policy-guardrails/
 ├── .github/workflows/tests.yml  runs the tests on every change
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 ├── policies/                    one definition per file
 ├── tests/test_policies.py       structure and safe defaults
 └── LICENSE
@@ -144,4 +137,4 @@ Issues and pull requests are welcome. Please leave out subscription IDs, credent
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by Microsoft. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by Microsoft. Diagrams were made with draw.io. Product names and icons belong to their owners.
